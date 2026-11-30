@@ -3,7 +3,7 @@
 // Writes 1.jpg next to each spec. Needs Playwright (Chromium) and Google Fonts access.
 //
 // Spec fields:
-//   series: brief | company | d101 | numbers | safe     (sets color + badge)
+//   series: brief | pick | company | korea | d101 | numbers | safe  (sets color + badge)
 //   corner: top-right text ("12월 1주차", "Vol.02")
 //   title: [line1, line2]  words wrapped in *...* are colored; if no *...* in line2, all of line2 is colored
 //   subtitle, source (footer left)
@@ -17,13 +17,15 @@ const fs = require('fs');
 const path = require('path');
 
 const SERIES = {
-  brief:   { color: '#f59e0b', badge: 'WEEKLY BRIEF · 월' },
-  company: { color: '#60a5fa', badge: 'COMPANY SPOTLIGHT · 수' },
-  d101:    { color: '#a78bfa', badge: 'DRONE 101 · 금' },
-  numbers: { color: '#7dd3fc', badge: 'DRONE IN NUMBERS · 격주 토' },
-  safe:    { color: '#4ade80', badge: 'FLY SAFE · 격주 토' },
+  brief:   { color: '#f59e0b', badge: 'WEEKLY BRIEF · MON' },
+  company: { color: '#60a5fa', badge: 'COMPANY SPOTLIGHT · WED' },
+  d101:    { color: '#a78bfa', badge: 'DRONE 101 · FRI' },
+  pick:    { color: '#f87171', badge: 'NEWS PICK · TUE' },
+  korea:   { color: '#2dd4bf', badge: 'K-DRONE · THU' },
+  numbers: { color: '#7dd3fc', badge: 'DRONE IN NUMBERS · SAT' },
+  safe:    { color: '#4ade80', badge: 'FLY SAFE · SUN' },
 };
-const TAGS = { 방산: '#f87171', UAM: '#a78bfa', 상업: '#60a5fa', 정책: '#4ade80', 산업: '#f59e0b', 분쟁: '#fb923c' };
+const TAGS = { Defense: '#f87171', UAM: '#a78bfa', Commercial: '#60a5fa', Policy: '#4ade80', Business: '#f59e0b', Conflict: '#fb923c', 방산: '#f87171', 정책: '#4ade80', 산업: '#f59e0b' };
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const hl = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
@@ -52,11 +54,11 @@ function html(spec) {
   const s = SERIES[spec.series];
   if (!s) throw new Error('unknown series ' + spec.series);
   const [t1, t2] = spec.title;
-  return `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{word-break:keep-all;width:1080px;height:1350px;background:#0c141c;color:#e6edf3;font-family:'IBM Plex Sans KR',sans-serif;padding:70px 64px 56px;display:flex;flex-direction:column;--c:${s.color}}
+body{word-break:normal;overflow-wrap:break-word;width:1080px;height:1350px;background:#0c141c;color:#e6edf3;font-family:'IBM Plex Sans','IBM Plex Sans KR',sans-serif;padding:70px 64px 56px;display:flex;flex-direction:column;--c:${s.color}}
 em{font-style:normal;color:var(--c)}
 .top{display:flex;justify-content:space-between;font:600 21px 'IBM Plex Mono',monospace;letter-spacing:1px}
 .top span:last-child{color:#8b98a5;font-weight:500}
@@ -73,7 +75,7 @@ h1 .l2{color:var(--c)}
 .meta{margin-top:8px;font-size:20px;color:#94a3b8;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
 .dot{margin:0 8px}
 .tag{display:inline-block;border:1.5px solid var(--t);color:var(--t);border-radius:6px;padding:1px 9px;margin-right:10px;font-size:18px}
-.chk{align-items:center}.ic{flex:none;width:64px;height:64px;border-radius:10px;background:#16352b;display:flex;align-items:center;justify-content:center;font:600 30px 'IBM Plex Mono',monospace;color:var(--c)}
+.chk{align-items:center}.chk .meta{font-family:'IBM Plex Sans','IBM Plex Sans KR',sans-serif;font-size:21px}.ic{flex:none;width:64px;height:64px;border-radius:10px;background:#16352b;display:flex;align-items:center;justify-content:center;font:600 30px 'IBM Plex Mono',monospace;color:var(--c)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .card{padding:26px}.card.wide{grid-column:1/-1}
 .lab{font:500 20px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:#94a3b8;letter-spacing:2px}
@@ -81,7 +83,7 @@ h1 .l2{color:var(--c)}
 .txt{font-size:22px;line-height:1.6;margin-top:10px;color:#cbd5e1}
 .bars{display:flex;flex-direction:column;gap:22px}
 .bar{display:flex;align-items:center;gap:24px;font-size:26px}
-.bl{width:115px}.bv{width:105px;text-align:right;font:600 26px 'IBM Plex Mono',monospace}
+.bl{width:175px}.bv{width:105px;text-align:right;font:600 26px 'IBM Plex Mono',monospace}
 .track{flex:1;height:34px;background:#111b25;border:1px solid #1f2b38;border-radius:8px;overflow:hidden}
 .track span{display:block;height:100%;background:var(--c);border-radius:8px}
 .foot{border-top:1px solid #1f2b38;padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:30px;font-size:20px;color:#8b98a5}
@@ -92,7 +94,7 @@ h1 .l2{color:var(--c)}
 <h1>${hl(t1)}${t2 ? `<br><span class="${t2.includes('*') ? '' : 'l2'}">${hl(t2)}</span>` : ''}</h1>
 ${spec.subtitle ? `<div class="sub">${esc(spec.subtitle)}</div>` : ''}
 <div class="body">${(spec.blocks || []).map(blocks).join('')}</div>
-<div class="foot"><span>${esc(spec.source)}</span><span>전체 지도 → 프로필 링크</span></div>
+<div class="foot"><span>${esc(spec.source)}</span><span>Full map → link in bio</span></div>
 </body></html>`;
 }
 

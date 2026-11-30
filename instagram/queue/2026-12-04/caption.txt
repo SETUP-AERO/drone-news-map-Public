@@ -1,13 +1,13 @@
-DRONE 101 EP.01 | eVTOL이 뭔가요? ✈️
+DRONE 101 EP.01 | What is an eVTOL? ✈️
 
-eVTOL = electric Vertical Take-Off and Landing
-전기로 움직이고, 활주로 없이 수직으로 뜨고 내리는 항공기예요. 하늘을 나는 택시, 도심항공교통(UAM)의 주인공이죠.
+eVTOL = electric Vertical Take-Off and Landing.
+Electric aircraft that take off and land vertically without a runway. Think flying taxis, the stars of urban air mobility (UAM).
 
-01 수직 이착륙: 건물 옥상 같은 좁은 곳(버티포트)에서도 운항
-02 전기 추진: 여러 개의 모터와 프로펠러로 헬기보다 조용하고 배출가스가 적어요
-03 어디에 쓰나: 도심 에어택시, 공항 셔틀, 화물 배송, 응급 이송
-04 지도에서 보기: 'eVTOL·UAM' 카테고리를 켜면 관련 뉴스만 모아 볼 수 있어요
+01 Vertical: lifts off and lands in place, so it can operate from small rooftop vertiports
+02 Electric: many motors and rotors make it quieter and cleaner than a helicopter
+03 Uses: air taxis, airport shuttles, cargo delivery, medical transport
+04 On the map: turn on the "eVTOL · UAM" category to see only related news
 
-🌍 전체 지도는 프로필 링크에서
+🌍 Explore the full map via the link in bio
 
-#드론 #드론뉴스 #SETUPAERO #드론공부 #eVTOL #드론상식 #항공 #UAM
+#drone #dronenews #SETUPAERO #eVTOL #UAM #airtaxi #aviation #drone101

@@ -69,7 +69,7 @@ python3 -I scripts/push_supabase.py news news.json
 
 ## 인스타그램 자동 게시
 
-`.github/workflows/instagram.yml`이 월·수·금·토 저녁 7시(한국시간)에 `instagram/queue/<날짜>/` 폴더의 게시물을 SETUP AERO 인스타에 올립니다.
+`.github/workflows/instagram.yml`이 매일 저녁 7시(한국시간)에 `instagram/queue/<날짜>/` 폴더의 게시물을 SETUP AERO 인스타에 올립니다.
 
 - 게시물 폴더: `instagram/queue/YYYY-MM-DD/` 안에 `1.jpg`(JPEG, 1080x1350), 여러 장이면 `2.jpg`… (캐러셀, 최대 10장), 그리고 `caption.txt`.
 - 비밀값: `IG_ACCESS_TOKEN` (Meta 개발자 앱 › Instagram 로그인을 통한 API 설정에서 만든 토큰). 채팅에 붙여넣지 말고 저장소 Settings › Secrets › Actions에만 넣습니다.

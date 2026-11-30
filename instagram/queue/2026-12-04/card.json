@@ -1,0 +1,7 @@
+{"series":"d101","corner":"EP.01","title":["What is","an *eVTOL*?"],"subtitle":"The aircraft behind urban air mobility (UAM)","source":"SETUP AERO explainer series",
+"blocks":[{"type":"cards","items":[
+{"label":"E · V · T · O · L","wide":true,"value":"electric Vertical Take-Off and Landing","text":"Electric aircraft that take off and land vertically, no runway needed."},
+{"label":"01 · VERTICAL","text":"Lifts off and lands in place like a helicopter, so it can use rooftop vertiports."},
+{"label":"02 · ELECTRIC","text":"Many electric motors and rotors make it quieter and cleaner than a helicopter."},
+{"label":"03 · USES","text":"Air taxis, airport shuttles, cargo delivery, medical transport."},
+{"label":"04 · ON THE MAP","text":"Turn on the 'eVTOL · UAM' category to see only related news."}]}]}

@@ -1,13 +1,13 @@
-DRONE 101 EP.02 | 멀티콥터 vs 고정익 vs VTOL 🛩️
+DRONE 101 EP.02 | Multirotor vs fixed-wing vs VTOL 🛩️
 
-드론은 생김새에 따라 잘하는 일이 달라요.
+A drone's shape decides what it's good at.
 
-1️⃣ 멀티콥터: 프로펠러 여러 개로 떠요. 제자리 비행과 수직 이착륙이 쉬워 촬영·시설 점검·방제에 많이 써요. 대신 비행 시간이 짧은 편이에요.
-2️⃣ 고정익: 비행기처럼 날개로 떠요. 멀리, 오래 날 수 있어 측량·감시에 강하지만 이착륙할 공간이 필요해요.
-3️⃣ VTOL: 뜨고 내릴 땐 멀티콥터처럼, 날아갈 땐 고정익처럼. 물류, 장거리 정찰, eVTOL 에어택시에 쓰여요.
+1️⃣ Multirotor: lifts with several rotors. Easy hovering and vertical take-off make it ideal for filming, inspections and crop spraying, but flight time is short.
+2️⃣ Fixed-wing: flies on wings like a plane. It goes farther and stays up longer, great for mapping and surveillance, but needs space to take off and land.
+3️⃣ VTOL: takes off like a multirotor and cruises like a plane. Used for delivery, long-range reconnaissance and eVTOL air taxis.
 
-한 줄 요약: 머물기는 멀티콥터, 멀리 가기는 고정익, 둘 다 필요하면 VTOL.
+In one line: hover precisely with a multirotor, go far with fixed-wing, and pick VTOL when you need both.
 
-🌍 전체 지도는 프로필 링크에서
+🌍 Explore the full map via the link in bio
 
-#드론 #드론뉴스 #SETUPAERO #드론공부 #드론상식 #VTOL #고정익드론 #항공
+#drone #dronenews #SETUPAERO #drone101 #VTOL #fixedwing #multirotor #aviation
