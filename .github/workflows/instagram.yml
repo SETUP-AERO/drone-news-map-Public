@@ -1,9 +1,10 @@
 name: Instagram auto-post
 
-# Every day 19:07 KST (10:07 UTC). Posts instagram/queue/<today KST>/ if present.
+# Runs hourly because GitHub often delays scheduled runs by hours. The script posts
+# today's instagram/queue/<KST date>/ from 19:00 KST, or yesterday's if it was missed.
 on:
   schedule:
-    - cron: "7 10 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -41,5 +42,5 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add instagram/posted.json
             git commit -m "Record Instagram post"
-            git push
+            git pull --rebase -q origin main && git push
           fi
