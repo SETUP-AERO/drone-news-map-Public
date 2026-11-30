@@ -3,7 +3,7 @@
 // Writes 1.jpg next to each spec. Needs Playwright (Chromium) and Google Fonts access.
 //
 // Spec fields:
-//   series: brief | company | d101 | numbers | safe     (sets color + badge)
+//   series: brief | pick | company | korea | d101 | numbers | safe  (sets color + badge)
 //   corner: top-right text ("12월 1주차", "Vol.02")
 //   title: [line1, line2]  words wrapped in *...* are colored; if no *...* in line2, all of line2 is colored
 //   subtitle, source (footer left)
@@ -20,8 +20,10 @@ const SERIES = {
   brief:   { color: '#f59e0b', badge: 'WEEKLY BRIEF · 월' },
   company: { color: '#60a5fa', badge: 'COMPANY SPOTLIGHT · 수' },
   d101:    { color: '#a78bfa', badge: 'DRONE 101 · 금' },
-  numbers: { color: '#7dd3fc', badge: 'DRONE IN NUMBERS · 격주 토' },
-  safe:    { color: '#4ade80', badge: 'FLY SAFE · 격주 토' },
+  pick:    { color: '#f87171', badge: 'NEWS PICK · 화' },
+  korea:   { color: '#2dd4bf', badge: 'K-DRONE · 목' },
+  numbers: { color: '#7dd3fc', badge: 'DRONE IN NUMBERS · 토' },
+  safe:    { color: '#4ade80', badge: 'FLY SAFE · 일' },
 };
 const TAGS = { 방산: '#f87171', UAM: '#a78bfa', 상업: '#60a5fa', 정책: '#4ade80', 산업: '#f59e0b', 분쟁: '#fb923c' };
 
@@ -73,7 +75,7 @@ h1 .l2{color:var(--c)}
 .meta{margin-top:8px;font-size:20px;color:#94a3b8;font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace}
 .dot{margin:0 8px}
 .tag{display:inline-block;border:1.5px solid var(--t);color:var(--t);border-radius:6px;padding:1px 9px;margin-right:10px;font-size:18px}
-.chk{align-items:center}.ic{flex:none;width:64px;height:64px;border-radius:10px;background:#16352b;display:flex;align-items:center;justify-content:center;font:600 30px 'IBM Plex Mono',monospace;color:var(--c)}
+.chk{align-items:center}.chk .meta{font-family:'IBM Plex Sans KR',sans-serif;font-size:21px}.ic{flex:none;width:64px;height:64px;border-radius:10px;background:#16352b;display:flex;align-items:center;justify-content:center;font:600 30px 'IBM Plex Mono',monospace;color:var(--c)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .card{padding:26px}.card.wide{grid-column:1/-1}
 .lab{font:500 20px 'IBM Plex Mono','IBM Plex Sans KR',monospace;color:#94a3b8;letter-spacing:2px}
