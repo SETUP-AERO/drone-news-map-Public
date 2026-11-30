@@ -12,7 +12,8 @@ Environment:
                       Instagram-Login user token (graph.instagram.com, no IG_USER_ID needed)
     IG_USER_ID        Instagram business account id (e.g. 17841427704312989)
     IG_LIVE           "true" to really publish; anything else = dry run
-    POST_DATE         optional YYYY-MM-DD override (default: today in Asia/Seoul)
+    POST_DATE         optional YYYY-MM-DD override (default: yesterday if missed,
+                      else today once it is 19:00 KST)
     IMAGE_BASE_URL    public base URL where the repo files are served
                       (default: raw.githubusercontent.com/<repo>/<sha>/)
     GITHUB_REPOSITORY, GITHUB_SHA  set by GitHub Actions
@@ -67,14 +68,34 @@ def wait_ready(container_id, token):
     sys.exit(f"Container {container_id} not ready after 150s")
 
 
+POST_HOUR_KST = 19  # posts go out from 19:00 KST
+
+
+def pick_date(posted):
+    """GitHub's scheduled runs can be hours late, so the workflow runs hourly.
+    Post yesterday's item if it was missed, else today's once it is 19:00 KST."""
+    now = dt.datetime.now(KST)
+    today = now.date()
+    candidates = [today - dt.timedelta(days=1)]
+    if now.hour >= POST_HOUR_KST:
+        candidates.append(today)
+    for d in candidates:
+        d = d.isoformat()
+        if (QUEUE / d).is_dir() and d not in posted:
+            return d
+    return None
+
+
 def main():
-    date = os.environ.get("POST_DATE") or dt.datetime.now(KST).date().isoformat()
+    posted = json.loads(POSTED.read_text()) if POSTED.exists() else {}
+    date = os.environ.get("POST_DATE") or pick_date(posted)
+    if not date:
+        print(f"Nothing due at {dt.datetime.now(KST):%Y-%m-%d %H:%M} KST.")
+        return
     folder = QUEUE / date
     if not folder.is_dir():
         print(f"No post queued for {date}. Nothing to do.")
         return
-
-    posted = json.loads(POSTED.read_text()) if POSTED.exists() else {}
     if date in posted:
         print(f"{date} already posted ({posted[date]}). Skipping.")
         return
