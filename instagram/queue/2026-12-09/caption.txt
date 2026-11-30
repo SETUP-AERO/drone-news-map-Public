@@ -1,16 +1,16 @@
-지도 속 기업 Vol.02 | 스카이드라이브 (SkyDrive) 🇯🇵
+COMPANY SPOTLIGHT Vol.02 | SkyDrive 🇯🇵
 
-일본 도요타시에 기반을 둔 eVTOL 개발사예요. 스즈키가 생산 파트너로 함께하고 있어요.
+An eVTOL developer based in Toyota City, Japan, with Suzuki as its production partner.
 
-✈️ 기체: SD-05, 날개 없는 멀티콥터형 eVTOL
-⚡ 성능: 최고 시속 100km, 15km 안팎의 도심 단거리 비행 목표
-📋 인증: 2026년 일본 항공국(JCAB) ADO 인증 획득, 미국 FAA 형식인증 협의 진행 중
-🗓 목표: 2028년 상업 운항
-🇰🇷 한국: 고양시·버티(Verty)와 3자 협약, 고양에서 시험 비행과 상업 운항 기반을 준비
+✈️ Aircraft: SD-05, a wingless multicopter eVTOL
+⚡ Performance: top speed of 100 km/h, aimed at urban hops of around 15 km
+📋 Certification: earned Japan's JCAB Approved Design Organization status in 2026; FAA type certification talks under way
+🗓 Target: commercial service in 2028
+🇰🇷 Korea: three-way agreement with Goyang City and Verty to prepare test flights and commercial service in Goyang
 
-2024년 11월부터 20개월 동안 300회 넘게 시험 비행을 했어요.
-출처: AIN(2026.07.06), DroneLife(2026.07.14), autoevolution(2026.11.08)
+SkyDrive has flown more than 300 test flights in 20 months since November 2024.
+Source: AIN (Jul 6, 2026), DroneLife (Jul 14, 2026), autoevolution (Nov 8, 2026)
 
-🌍 전체 지도는 프로필 링크에서
+🌍 Explore the full map via the link in bio
 
-#드론 #드론뉴스 #SETUPAERO #드론기업 #eVTOL #UAM #스카이드라이브 #SkyDrive
+#drone #dronenews #SETUPAERO #eVTOL #UAM #airtaxi #SkyDrive #japan

@@ -1,7 +1,7 @@
-{"series":"safe","corner":"No.01","title":["날리기 전에","꼭 확인할 5가지"],"subtitle":"취미용 드론도 지켜야 하는 기본 비행 규칙","source":"항공안전법 기준 요약 · 승인 신청은 드론원스톱에서",
+{"series":"safe","corner":"No.01","title":["Before you fly:","*5 things to check*"],"subtitle":"Basic rules even hobby drones must follow in Korea","source":"Summary of Korea's Aviation Safety Act · apply for approvals via Drone One-Stop",
 "blocks":[{"type":"checks","items":[
-{"icon":"150","title":"고도 150m 미만","text":"그 이상은 비행 승인이 필요해요"},
-{"icon":"NO","title":"비행금지구역 확인","text":"공항 주변·관제권·휴전선 일대 등은 사전 승인"},
-{"icon":"☾","title":"야간 비행은 승인 후","text":"일몰 후~일출 전 비행은 특별비행승인 필요"},
-{"icon":"人","title":"사람 많은 곳 위는 금지","text":"축제·경기장 등 인파 위 비행 금지"},
-{"icon":"◉","title":"눈에 보이는 거리에서","text":"조종자가 드론을 직접 볼 수 있는 범위 안에서"}]}]}
+{"icon":"150","title":"Stay under 150 m","text":"Flying higher needs approval"},
+{"icon":"NO","title":"Check no-fly zones","text":"Airports, control zones and the DMZ area need prior approval"},
+{"icon":"☾","title":"Night flights need approval","text":"Sunset to sunrise requires special flight approval"},
+{"icon":"人","title":"Never over crowds","text":"No flying over festivals, stadiums or other crowds"},
+{"icon":"◉","title":"Keep it in sight","text":"Stay within the pilot's direct line of sight"}]}]}

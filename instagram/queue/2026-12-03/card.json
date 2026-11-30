@@ -1,7 +1,7 @@
-{"series":"korea","corner":"K.01","title":["국내 드론기업","니어스랩"],"subtitle":"풍력 점검 드론에서 방산 요격 드론까지","source":"출처: 머니투데이(2026.04.21, 07.15), 아시아경제(2026.08.06), 드론정보포털",
+{"series":"korea","corner":"K.01","title":["Korean drone maker","Nearthlab"],"subtitle":"From wind turbine inspection to drone interceptors","source":"Source: Money Today (Apr 21, Jul 15, 2026), Asia Economy (Aug 6, 2026), Korea Drone Portal",
 "blocks":[{"type":"cards","items":[
-{"label":"LOCATION","value":"서울 송파"},
-{"label":"FOUNDED","value":"2015년"},
-{"label":"2026 상반기","value":"매출 174억","text":"2분기 첫 영업흑자 (가결산 기준)"},
-{"label":"PRODUCTS","text":"카이든: 대드론 요격 드론\n자이든: 군집 드론\n풍력발전기 자율 점검 드론"},
-{"label":"ON THE MAP","wide":true,"text":"중동에 약 1,000만 달러 규모 자이든 공급, 카이든은 싱가포르 등 동남아 수출. 지도에서 '국내 기업'을 켜고 서울 송파를 확대해 보세요."}]}]}
+{"label":"LOCATION","value":"Seoul"},
+{"label":"FOUNDED","value":"2015"},
+{"label":"H1 2026","value":"₩17.4B sales","text":"First operating profit in Q2 (preliminary)"},
+{"label":"PRODUCTS","text":"KAiDEN: counter-drone interceptor\nXAiDEN: swarm drones\nAutonomous wind turbine inspection"},
+{"label":"EXPORTS","wide":true,"text":"About $10M of XAiDEN supplied to the Middle East; KAiDEN exported to Southeast Asia including Singapore."}]}]}
