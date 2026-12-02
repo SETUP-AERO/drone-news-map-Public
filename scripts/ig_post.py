@@ -58,9 +58,15 @@ def fail(msg):
         sys.exit(1)
 
 
+def use_ig_login(token):
+    """Instagram-Login tokens start with "IG" and use graph.instagram.com;
+    Meta business / Facebook-Login tokens use graph.facebook.com with IG_USER_ID."""
+    return token.startswith("IG") or not os.environ.get("IG_USER_ID")
+
+
 def call(method, path, token, **params):
     params["access_token"] = token
-    api = FB_API if os.environ.get("IG_USER_ID") else API
+    api = API if use_ig_login(token) else FB_API
     data = urllib.parse.urlencode(params).encode()
     url = path if path.startswith("http") else f"{api}/{path}"
     if method == "GET":
@@ -149,7 +155,7 @@ def main():
         print("Dry run without token: checked the queue only.")
         return
 
-    ig_id = os.environ.get("IG_USER_ID")
+    ig_id = None if use_ig_login(token) else os.environ.get("IG_USER_ID")
     if ig_id:
         me = call("GET", ig_id, token, fields="username")
     else:
