@@ -36,7 +36,22 @@ FB_API = "https://graph.facebook.com/v23.0"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "instagram" / "queue"
 POSTED = ROOT / "instagram" / "posted.json"
+STATUS = ROOT / "instagram" / "status.json"
 KST = dt.timezone(dt.timedelta(hours=9))
+
+
+def status(date, result, detail=""):
+    """Record the last attempt so it can be read from the repo (committed by the workflow)."""
+    STATUS.write_text(json.dumps({
+        "at": dt.datetime.now(KST).isoformat(timespec="seconds"), "date": date,
+        "result": result, "detail": detail[:2000],
+        "run": os.environ.get("GITHUB_RUN_ID", ""), "event": os.environ.get("GITHUB_EVENT_NAME", ""),
+    }, indent=2, ensure_ascii=False) + "\n")
+
+
+def fail(msg):
+    status(os.environ.get("_IG_DATE", ""), "error", msg)
+    sys.exit(msg)
 
 
 def call(method, path, token, **params):
@@ -53,7 +68,7 @@ def call(method, path, token, **params):
             return json.load(r)
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        sys.exit(f"Instagram API error {e.code} on {path}: {body}")
+        fail(f"Instagram API error {e.code} on {path}: {body}")
 
 
 def wait_ready(container_id, token):
@@ -63,9 +78,9 @@ def wait_ready(container_id, token):
         if code == "FINISHED":
             return
         if code in ("ERROR", "EXPIRED"):
-            sys.exit(f"Container {container_id} failed: {st}")
+            fail(f"Container {container_id} failed: {st}")
         time.sleep(5)
-    sys.exit(f"Container {container_id} not ready after 150s")
+    fail(f"Container {container_id} not ready after 150s")
 
 
 POST_HOUR_KST = 19  # posts go out from 19:00 KST
@@ -100,6 +115,7 @@ def main():
         print(f"{date} already posted ({posted[date]}). Skipping.")
         return
 
+    os.environ["_IG_DATE"] = date
     images = sorted(p for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg"))
     caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
     if not images:
@@ -123,7 +139,7 @@ def main():
     token = os.environ.get("IG_ACCESS_TOKEN", "")
     if not token:
         if live:
-            sys.exit("IG_ACCESS_TOKEN secret is missing")
+            fail("IG_ACCESS_TOKEN secret is missing")
         print("Dry run without token: checked the queue only.")
         return
 
@@ -136,8 +152,21 @@ def main():
     print(f"Account: @{me.get('username')} ({ig_id})")
 
     if not live:
-        print("Dry run: token works, nothing published. Set repo variable IG_LIVE=true to go live.")
+        print("Dry run: token works, nothing published.")
+        if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+            status(date, "dry_run", "Scheduled run was not live (IG_LIVE is false)")
         return
+
+    # Guard against double posts (e.g. a run that published but failed to record it).
+    first = caption.splitlines()[0].strip()
+    recent = call("GET", f"{ig_id}/media", token, fields="caption,permalink", limit="10").get("data", [])
+    for m in recent:
+        if (m.get("caption") or "").splitlines()[:1] == [first]:
+            print(f"Already on Instagram: {m.get('permalink')}. Recording only.")
+            posted[date] = {"id": m["id"], "permalink": m.get("permalink", "")}
+            POSTED.write_text(json.dumps(posted, indent=2, ensure_ascii=False) + "\n")
+            status(date, "already_posted", m.get("permalink", ""))
+            return
 
     if len(urls) == 1:
         c = call("POST", f"{ig_id}/media", token, image_url=urls[0], caption=caption)
@@ -158,6 +187,7 @@ def main():
     print(f"Published: {media_id} {link}")
 
     posted[date] = {"id": media_id, "permalink": link}
+    status(date, "published", link)
     POSTED.write_text(json.dumps(posted, indent=2, ensure_ascii=False) + "\n")
 
 
