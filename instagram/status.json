@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-02T13:31:57+09:00",
+  "date": "2026-12-01",
+  "result": "error",
+  "detail": "Instagram API error 400 on 17841427704312989: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AuQYNEDaRjnjBjBKBjyeMXp\"}}",
+  "run": "46810513813",
+  "event": "schedule"
+}
