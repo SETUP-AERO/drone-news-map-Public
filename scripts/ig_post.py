@@ -50,8 +50,12 @@ def status(date, result, detail=""):
 
 
 def fail(msg):
-    status(os.environ.get("_IG_DATE", ""), "error", msg)
-    sys.exit(msg)
+    # ::error:: makes the message show up in the run's Annotations box and failure email.
+    print("::error title=Instagram post failed::" + msg.replace("\n", " ")[:1500], flush=True)
+    try:
+        status(os.environ.get("_IG_DATE", ""), "error", msg)
+    finally:
+        sys.exit(1)
 
 
 def call(method, path, token, **params):
@@ -68,7 +72,9 @@ def call(method, path, token, **params):
             return json.load(r)
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        fail(f"Instagram API error {e.code} on {path}: {body}")
+        fail(f"Instagram API error {e.code} on {path.split('?')[0]}: {body}")
+    except urllib.error.URLError as e:
+        fail(f"Network error on {path.split('?')[0]}: {e.reason}")
 
 
 def wait_ready(container_id, token):
@@ -119,11 +125,11 @@ def main():
     images = sorted(p for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg"))
     caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
     if not images:
-        sys.exit(f"{folder} has no .jpg images (Instagram accepts JPEG only)")
+        fail(f"{folder} has no .jpg images (Instagram accepts JPEG only)")
     if len(images) > 10:
-        sys.exit("A carousel takes at most 10 images")
+        fail("A carousel takes at most 10 images")
     if len(caption) > 2200:
-        sys.exit(f"Caption is {len(caption)} chars; Instagram allows 2200")
+        fail(f"Caption is {len(caption)} chars; Instagram allows 2200")
 
     repo = os.environ.get("GITHUB_REPOSITORY", "SETUP-AERO/drone-news-map-Public")
     sha = os.environ.get("GITHUB_SHA", "main")
@@ -192,4 +198,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as e:  # report unexpected crashes as annotations too
+        import traceback
+        traceback.print_exc()
+        fail(f"Unexpected {type(e).__name__}: {e}")
