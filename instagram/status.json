@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-02T16:47:12+09:00",
-  "date": "2026-12-01",
+  "at": "2026-12-03T13:34:29+09:00",
+  "date": "2026-12-02",
   "result": "published",
-  "detail": "https://www.instagram.com/p/DgcDT-Tken3/",
-  "run": "46835455677",
-  "event": "workflow_dispatch"
+  "detail": "https://www.instagram.com/p/DgeSDPFGCJy/",
+  "run": "47036209812",
+  "event": "push"
 }
