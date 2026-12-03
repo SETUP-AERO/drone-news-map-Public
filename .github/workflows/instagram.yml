@@ -3,6 +3,11 @@ name: Instagram auto-post
 # Runs hourly because GitHub often delays scheduled runs by hours. The script posts
 # today's instagram/queue/<KST date>/ from 19:00 KST, or yesterday's if it was missed.
 on:
+  # A daily Claude task pushes instagram/tick.txt around 19:05 KST, because GitHub's
+  # schedule below is often hours late or skipped for this repo.
+  push:
+    branches: [main]
+    paths: [instagram/tick.txt]
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -36,7 +41,8 @@ jobs:
           IG_LIVE: ${{ github.event_name == 'workflow_dispatch' && (inputs.live && 'true' || 'false') || (vars.IG_LIVE == 'false' && 'false' || 'true') }}
           POST_DATE: ${{ inputs.date }}
           IG_USER_ID: "17841427704312989"  # @setup_aero (not secret)
-        run: python3 scripts/ig_post.py
+        # Twice: catches up a missed earlier day, then today's post.
+        run: python3 scripts/ig_post.py && python3 scripts/ig_post.py
       - name: Record posted
         if: always()
         run: |
