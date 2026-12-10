@@ -1,0 +1,6 @@
+{"series":"d101","corner":"EP.03","title":["What does","*BVLOS* mean?"],"subtitle":"The four letters behind drone delivery and long-range missions","source":"SETUP AERO explainer series",
+"blocks":[{"type":"cards","items":[
+{"label":"VLOS","wide":true,"text":"Visual Line of Sight: the pilot (or a spotter) can see the drone with their own eyes. This is the default rule for most flights."},
+{"label":"BVLOS","wide":true,"text":"Beyond Visual Line of Sight: the drone flies farther than anyone can see it, relying on cameras, sensors and a data link."},
+{"label":"WHAT IT TAKES","wide":true,"text":"Reliable control links, detect-and-avoid systems and, in most countries, special approval from the aviation authority."},
+{"label":"WHY IT MATTERS","wide":true,"text":"Delivery, pipeline and power line inspection, and large-area mapping all depend on BVLOS."}]}]}

@@ -1,0 +1,14 @@
+DRONE 101 EP.03 | What does BVLOS mean? ✈️
+
+You'll see "BVLOS" in almost every drone delivery story. Here's what it means.
+
+👀 VLOS (Visual Line of Sight): the pilot or a spotter can see the drone with their own eyes. This is the default rule for most flights.
+📡 BVLOS (Beyond Visual Line of Sight): the drone flies farther than anyone can see it, relying on cameras, sensors and a data link.
+🛠 What it takes: reliable control links, detect-and-avoid systems and, in most countries, special approval from the aviation authority.
+📦 Why it matters: delivery, pipeline and power line inspection, and large-area mapping all depend on it.
+
+In one line: VLOS is flying what you can see. BVLOS is flying what the drone can see.
+
+🌍 Explore the full map via the link in bio
+
+#drone #SETUPAERO #drone101 #BVLOS #dronedelivery #UAV #dronepilot #learndrones

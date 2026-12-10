@@ -1,0 +1,7 @@
+{"series":"company","corner":"Vol.03","title":["On the map:","Wingcopter"],"subtitle":"Germany's tilt-rotor drone maker, from medicine delivery to defense","source":"Sources: Wingcopter, DroneXL (Nov 24, 2026)",
+"blocks":[{"type":"cards","items":[
+{"label":"LOCATION","value":"Weiterstadt","text":"Germany"},
+{"label":"AIRCRAFT","value":"W198","text":"Tilt-rotor delivery drone"},
+{"label":"W198 SPEC","text":"Up to 4.7 kg payload\n94 km max range · 90 km/h"},
+{"label":"KNOWN FOR","text":"Flying medicine and parcels, built to handle strong winds"},
+{"label":"NEW","wide":true,"text":"A joint venture with Ukraine's TAF Industries will build the 3 kg Babka recon drone and the Wingcopter 262, backed by about €34M from Germany."}]}]}
