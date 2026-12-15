@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-14T21:40:23+09:00",
-  "date": "2026-12-14",
-  "result": "already_posted",
-  "detail": "https://www.instagram.com/p/DgpgR2lllIG/",
-  "run": "49288373577",
-  "event": "push"
+  "at": "2026-12-16T01:50:36+09:00",
+  "date": "2026-12-15",
+  "result": "published",
+  "detail": "https://www.instagram.com/p/Dg-f1N8jxen/",
+  "run": "49594401618",
+  "event": "schedule"
 }
