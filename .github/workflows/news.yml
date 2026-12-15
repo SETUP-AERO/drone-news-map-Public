@@ -1,0 +1,55 @@
+name: News to Supabase
+
+# The hourly Claude news task commits data/news.json to main; this loads it into the
+# site's Supabase database (upsert by id, prune > 45 days). Needs the repository secret
+# SUPABASE_SERVICE_KEY (Supabase > Project Settings > API Keys > secret key, sb_secret_...).
+on:
+  push:
+    branches: [main]
+    paths: [data/news.json, scripts/push_supabase.py, .github/workflows/news.yml]
+  schedule:
+    - cron: "23 */6 * * *"   # safety net in case a push run was missed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-supabase
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upsert news into Supabase
+        id: push
+        env:
+          SUPABASE_URL: https://jbaavtjvwvskjqricgqw.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -o pipefail
+          if [ -z "$SUPABASE_SERVICE_KEY" ]; then
+            echo "::error title=Missing secret::Add repository secret SUPABASE_SERVICE_KEY (Supabase secret key) under Settings > Secrets and variables > Actions."
+            echo "result=missing SUPABASE_SERVICE_KEY secret" >> "$GITHUB_OUTPUT"; exit 1
+          fi
+          out=$(python3 -I scripts/push_supabase.py news data/news.json 2>&1) || { echo "::error title=Supabase load failed::$out"; echo "result=error: ${out:0:300}" >> "$GITHUB_OUTPUT"; exit 1; }
+          echo "$out"; echo "result=ok: $out" >> "$GITHUB_OUTPUT"
+      - name: Record status
+        if: always()
+        env:
+          RESULT: ${{ steps.push.outputs.result }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          json.dump({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "sha": os.environ["GITHUB_SHA"], "result": os.environ.get("RESULT") or "failed"},
+                    open("data/supabase-status.json", "w"), indent=1)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/supabase-status.json
+          git commit -qm "Record news load status" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q && exit 0; sleep 5; done
+          echo "::warning::could not record status"

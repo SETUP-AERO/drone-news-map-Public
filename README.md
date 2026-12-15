@@ -55,8 +55,15 @@ where id = (select id from auth.users where email = '운영자 이메일');
 3. Supabase의 Site URL과 Redirect URLs에 새 도메인을 추가합니다.
 
 ## 데이터 갱신
-뉴스는 매시간, 국내 드론기업은 매월 자동으로 수집됩니다. 수집 작업은 환경 변수
-`SUPABASE_URL`, `SUPABASE_SERVICE_KEY`로 데이터베이스에 씁니다.
+뉴스는 매시간, 국내 드론기업은 매월 자동으로 수집됩니다.
+
+**뉴스 흐름**: 매시간 Claude 작업이 RSS 14개를 읽어 새 기사를 `scripts/merge_news.py`로
+`data/news.json`에 합치고 main에 커밋합니다. 그 커밋이 `.github/workflows/news.yml`을 실행해
+`scripts/push_supabase.py news data/news.json`으로 Supabase `news` 테이블에 넣습니다 (6시간마다 한 번 더 실행).
+저장소 비밀값 `SUPABASE_SERVICE_KEY`(Supabase > Project Settings > API Keys > secret key)가 필요합니다.
+마지막 반영 결과는 `data/supabase-status.json`에 기록됩니다.
+
+직접 실행할 때는 환경 변수 `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`로 데이터베이스에 씁니다.
 
 ```bash
 python3 -I scripts/update_kr.py out/              # 드론정보포털에서 받아 out/에 저장
