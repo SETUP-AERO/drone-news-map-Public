@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T15:42:30Z",
- "sha": "4422496a3dae6a972a57d5005bc7a111108b3c3b",
+ "at": "2026-12-15T17:42:10Z",
+ "sha": "b08e40dc2c261f310af5a31e372cb83c8d458c58",
  "result": "error: POST news?on_conflict=id failed: HTTP 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, INSERT, UPDATE ON public.news TO service_role;\",\"message\":\"permission denied for table news\"} "
 }
