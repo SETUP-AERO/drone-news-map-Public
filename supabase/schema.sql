@@ -107,6 +107,9 @@ alter table public.regions enable row level security;
 alter table public.meta enable row level security;
 revoke all on public.news, public.companies, public.regions, public.meta from anon, authenticated;
 grant select on public.news, public.companies, public.regions, public.meta to authenticated;
+-- The update jobs write with the service_role key (same as supabase/grants.sql).
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.news, public.companies, public.regions, public.meta to service_role;
 
 drop policy if exists "members read news" on public.news;
 create policy "members read news" on public.news for select to authenticated using (public.is_member());
