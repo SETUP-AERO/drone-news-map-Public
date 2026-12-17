@@ -1,0 +1,14 @@
+DRONE 101 EP.04 | What is Remote ID? 🪪
+
+Think of it as a digital license plate for drones.
+
+📡 What: while it flies, a drone broadcasts its identity and position, so authorities and people nearby can tell who is in the sky.
+📍 What it sends: an identifier, the drone's location, altitude and speed, and the pilot's or take-off position, depending on the rules.
+🔧 How: it's built into most newer drones, or added with a small broadcast module, like those made by Czech company Dronetag.
+🌍 Where: required for most drones in the US, and for class-marked drones in the EU. Rules differ by country, so check yours before you fly.
+
+In one line: Remote ID lets anyone ask "whose drone is that?" and get an answer.
+
+🌍 Explore the full map via the link in bio
+
+#drone #SETUPAERO #drone101 #RemoteID #dronerules #dronepilot #UAV #learndrones

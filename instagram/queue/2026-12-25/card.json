@@ -1,0 +1,6 @@
+{"series":"d101","corner":"EP.04","title":["What is","*Remote ID*?"],"subtitle":"A digital license plate for drones","source":"SETUP AERO explainer series",
+"blocks":[{"type":"cards","items":[
+{"label":"WHAT","wide":true,"text":"A drone broadcasts its ID and position while it flies, so authorities and people nearby can tell who is in the sky."},
+{"label":"WHAT IT SENDS","wide":true,"text":"An identifier, the drone's location, altitude and speed, plus the pilot's or take-off position, depending on the rules."},
+{"label":"HOW","wide":true,"text":"Built into newer drones, or added with a small broadcast module, like those made by Czech company Dronetag."},
+{"label":"WHERE","wide":true,"text":"Required for most drones in the US, and for class-marked drones in the EU. Rules differ by country, so check yours."}]}]}

@@ -1,0 +1,3 @@
+{"series":"numbers","corner":"No.04","title":["US drones in","*2025*"],"subtitle":"Key numbers from the FAA's new 20-year drone forecast","source":"Source: FAA 2026–2046 UAS Compendium, via sUAS News (Dec 2026)",
+"blocks":[{"type":"bars","items":[{"label":"Recreational","value":1590,"display":"1.59M"},{"label":"Remote pilots","value":493,"display":"493K"},{"label":"Commercial","value":425,"display":"425K"},{"label":"Drone imports","value":56,"display":"56K"},{"label":"Large (55 lb+)","value":8,"display":"8.3K"}],
+"stats":[{"label":"IMPORTS VS 2024","value":"-75%"},{"label":"LARGE FLEET BY 2030","value":"55,509"}]}]}

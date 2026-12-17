@@ -1,0 +1,7 @@
+{"series":"korea","corner":"K.04","title":["Korean drone maker","*Hanwha Aerospace*"],"subtitle":"Building a drone that doesn't need a runway, with General Atomics","source":"Source: Global Economic (Dec 17, 2026)",
+"blocks":[{"type":"cards","items":[
+{"label":"DRONE","value":"Mohave","text":"STOL medium-altitude, long-endurance drone"},
+{"label":"PARTNER","value":"GA-ASI","text":"Maker of the MQ-9 Reaper (US)"},
+{"label":"TAKE-OFF","value":"< 200 m","text":"On an unpaved tank road, vs 1 km+ of runway for similar drones"},
+{"label":"LANDING","value":"~100 m","text":"Shown at the Sept 2026 defense drone expo in Pocheon"},
+{"label":"WHY","wide":true,"text":"If air bases are damaged in wartime, a drone that flies from rough roads keeps operating. The production model is set to fly in 2027."}]}]}

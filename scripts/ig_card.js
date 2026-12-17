@@ -10,7 +10,7 @@
 //   blocks: one of
 //     {type:"news", items:[{title, tag, source, place}]}
 //     {type:"cards", items:[{label, value?, text?, wide?}]}    value = big number/word
-//     {type:"bars", items:[{label, value}], stats:[{label, value}]}
+//     {type:"bars", items:[{label, value, display?}], stats:[{label, value}]}
 //     {type:"checks", items:[{icon, title, text}]}
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -42,7 +42,7 @@ function blocks(b) {
   if (b.type === 'bars') {
     const max = Math.max(...b.items.map(i => i.value));
     return `<div class="bars">${b.items.map(it => `
-      <div class="bar"><span class="bl">${esc(it.label)}</span><span class="track"><span style="width:${(it.value / max * 100).toFixed(1)}%"></span></span><span class="bv">${it.value.toLocaleString('en-US')}</span></div>`).join('')}</div>
+      <div class="bar"><span class="bl">${esc(it.label)}</span><span class="track"><span style="width:${(it.value / max * 100).toFixed(1)}%"></span></span><span class="bv">${esc(it.display ?? it.value.toLocaleString("en-US"))}</span></div>`).join('')}</div>
       ${b.stats ? `<div class="grid">${b.stats.map(s => `<div class="box card"><div class="lab">${esc(s.label)}</div><div class="val">${esc(s.value)}</div></div>`).join('')}</div>` : ''}`;
   }
   if (b.type === 'checks') return `<div class="news">${b.items.map(it => `

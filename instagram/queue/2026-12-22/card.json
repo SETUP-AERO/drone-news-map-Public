@@ -1,0 +1,7 @@
+{"series":"pick","corner":"No.04","title":["Police drones vs","*delivery drones*"],"subtitle":"Idaho police report two close calls with Amazon delivery drones","source":"Source: DroneXL (Dec 16, 2026)",
+"blocks":[{"type":"cards","items":[
+{"label":"WHAT","wide":true,"text":"Police in Meridian, Idaho, say Amazon delivery drones came close to their own drones twice in November while officers responded to calls."},
+{"label":"CLOSEST","value":"~30 m","text":"How near a collision would have come on Nov 25, police say"},
+{"label":"INCIDENTS","value":"2","text":"Nov 18 near miss and Nov 25 evasive move"},
+{"label":"POLICE SAY","text":"Amazon's detect-and-avoid is built for crewed aircraft, not police drones"},
+{"label":"AMAZON SAYS","text":"Its drones detect other aircraft, and responders can call to ground them"}]}]}
