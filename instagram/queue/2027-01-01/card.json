@@ -1,0 +1,6 @@
+{"series":"d101","corner":"EP.05","title":["How does","*counter-drone* work?"],"subtitle":"Detect, identify, defeat","source":"SETUP AERO explainer series",
+"blocks":[{"type":"cards","items":[
+{"label":"01 · DETECT","wide":true,"text":"Radar, radio-frequency scanners, cameras and microphones look and listen for drones in the sky."},
+{"label":"02 · IDENTIFY","wide":true,"text":"Is it a friendly drone, a hobbyist or a threat? Remote ID and tracking data help tell them apart."},
+{"label":"03 · DEFEAT","wide":true,"text":"Jam its radio or GPS, take over its link, catch it with a net or interceptor drone, or shoot it down."},
+{"label":"THE CATCH","wide":true,"text":"Many of these tools are restricted to the military or government, and jamming can affect other users nearby."}]}]}

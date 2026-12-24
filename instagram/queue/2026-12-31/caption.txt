@@ -1,0 +1,15 @@
+K-DRONE K.05 | WeFlo 🇰🇷
+
+A Korean company using AI to check drones for faults, on the factory line and in the field.
+
+🔍 WeFlo analyzes physical signals collected from drones to spot abnormalities, and stores each inspection as a quality record
+🏭 DRQC: automated quality inspection for drone production lines
+🛠 verti-Pit: diagnostics for drones in field operations
+🇺🇸 On Dec 2 it opened SIGNAL X, a service hub in Yorba Linda, California, for US defense drone makers
+🤝 At K-DEX 2026 on Dec 10, it signed an MOU with US firm Red Cat to test its technology on the Black Widow, the drone chosen for the US Army's short-range reconnaissance program
+
+Source: AI Times Korea (Dec 2026)
+
+🌍 Explore the full map via the link in bio
+
+#drone #dronenews #SETUPAERO #koreandrone #Kdrone #AI #droneinspection #defensetech

@@ -1,0 +1,14 @@
+DRONE 101 EP.05 | How does counter-drone work? 🛡️
+
+Counter-UAS (C-UAS) was one of 2026's biggest drone stories. Here's how it works, step by step.
+
+📡 Detect: radar, radio-frequency scanners, cameras and microphones look and listen for drones.
+🔎 Identify: is it a friendly drone, a hobbyist or a threat? Remote ID and tracking data help tell them apart.
+🎯 Defeat: jam its radio or GPS, take over its control link, catch it with a net or an interceptor drone, or shoot it down.
+⚠️ The catch: in most countries, many of these tools are limited to the military or government, and jamming can affect other users nearby.
+
+Happy New Year from SETUP AERO! 🎉
+
+🌍 Explore the full map via the link in bio
+
+#drone #SETUPAERO #drone101 #counterdrone #CUAS #defensetech #UAV #learndrones

@@ -1,0 +1,7 @@
+{"series":"safe","corner":"No.04","title":["Know your","*no-fly zones*"],"subtitle":"New rules took effect this month, and more start Jan 1","source":"Sources: DroneXL (Dec 22, 2026), sUAS News (Dec 22, 2026)",
+"blocks":[{"type":"checks","items":[
+{"icon":"✈️","title":"Airports and airfields","text":"Controlled airspace needs permission almost everywhere."},
+{"icon":"🏛️","title":"Security sites","text":"The UK added drone-only restricted airspace over prohibited places on Dec 24."},
+{"icon":"🔒","title":"Prisons and military bases","text":"South Carolina bans flying within 1,500 ft of them from Jan 1."},
+{"icon":"🚨","title":"Emergency scenes","text":"Stay away from fires, crashes and rescues so responders can work."},
+{"icon":"📱","title":"Check before every flight","text":"Use your aviation authority's map or app. Zones change often."}]}]}

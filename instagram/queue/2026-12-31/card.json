@@ -1,0 +1,7 @@
+{"series":"korea","corner":"K.05","title":["Korean drone company","WeFlo"],"subtitle":"AI that listens to drones to find faults before they fly","source":"Source: AI Times Korea (Dec 2026)",
+"blocks":[{"type":"cards","items":[
+{"label":"WHAT","wide":true,"text":"Analyzes physical signals from drones with AI to detect problems, and keeps every inspection as a quality record."},
+{"label":"FACTORY","value":"DRQC","text":"Automated quality checks on production lines"},
+{"label":"FIELD","value":"verti-Pit","text":"Diagnostics for drones in operation"},
+{"label":"US HUB","text":"SIGNAL X opened in Yorba Linda, California, on Dec 2"},
+{"label":"PARTNER","text":"MOU with Red Cat to test its tech on the Black Widow drone"}]}]}
