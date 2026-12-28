@@ -18,8 +18,8 @@ Environment:
                       else today once it is 22:00 KST)
     IMAGE_BASE_URL    public base URL where the repo files are served
                       (default: raw.githubusercontent.com/<repo>/<sha>/)
-    VIDEO_BASE_URL    same for reel.mp4 (default: the GitHub Pages site, which serves
-                      MP4 with a video content type; raw.githubusercontent.com is tried next)
+    VIDEO_BASE_URL    second base URL to try for reel.mp4 if IMAGE_BASE_URL fails
+                      (default: the GitHub Pages site)
     GITHUB_REPOSITORY, GITHUB_SHA  set by GitHub Actions
 
 Writes instagram/posted.json (date -> media id) after a live publish.
@@ -199,7 +199,7 @@ def main():
     if reel.exists():
         owner, name = repo.split("/")
         pages = os.environ.get("VIDEO_BASE_URL") or f"https://{owner.lower()}.github.io/{name}/"
-        reel_urls = [b + reel.relative_to(ROOT).as_posix() for b in (pages, base)]
+        reel_urls = [b + reel.relative_to(ROOT).as_posix() for b in (base, pages)]
     print(f"Post for {date}: {'reel, fallback ' if reel_urls else ''}{len(images)} image(s), {len(caption)} chars, live={live}")
     for u in reel_urls:
         print("  reel:", u)
