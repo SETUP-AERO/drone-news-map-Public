@@ -1,0 +1,6 @@
+{"series":"numbers","theme":"dusk","source":"Source: DRONELIFE, Wing data","scenes":[
+{"type":"hook","dur":2.6,"lines":["Americans ordered","*47,000 ice creams*","by drone"],"sub":"From Wing alone, in 2026","actors":[{"kind":"delivery","payload":"icecream","from":[760,990,0.9],"to":[540,1030,1.45],"flip":true}]},
+{"type":"bars","dur":4,"lines":["What they ordered"],"items":[{"label":"Ice creams","value":47000},{"label":"Takis Fuego bags","value":36000},{"label":"Snickers bars","value":13000},{"label":"Sour Patch Kids bags","value":12000},{"label":"Cold & flu essentials","value":11000},{"label":"Morning egg deliveries","value":10000}]},
+{"type":"stat","dur":2.5,"value":1,"from":0,"suffix":"M+","text":"Wing deliveries in the US in 2026","actors":[{"kind":"delivery","from":[300,1000,0.9],"to":[420,1090,1.1]},{"kind":"delivery","from":[900,1200,0.6],"to":[800,1240,0.75],"flip":true}]},
+{"type":"stat","dur":2.6,"value":9.8,"from":1,"decimals":1,"suffix":"×","text":"as many active households as a year earlier: now 118,000","actors":[{"kind":"delivery","from":[540,1230,1],"to":[540,1090,1.4]}]},
+{"type":"question","dur":2.3,"lines":["What would","*you* order?"],"actors":[{"kind":"delivery","payload":"icecream","from":[540,1030,1.45],"to":[760,990,0.9],"flip":true}]}]}

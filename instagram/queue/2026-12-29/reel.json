@@ -1,0 +1,6 @@
+{"series":"pick","theme":"day","source":"Source: sUAS News, FCC DA 26-1374","scenes":[
+{"type":"hook","dur":2.7,"lines":["The US is","shutting out","*rebadged DJI drones*"],"sub":"New FCC rule, Dec 22","actors":[{"kind":"quad","labels":["BRAND A","BRAND B","BRAND C"],"from":[330,1060,1.25],"to":[540,1090,1.6]}],"fx":"barrier"},
+{"type":"list","dur":3.6,"lines":["9 DJI-linked","brands, plus *XAG*"],"items":["Anzu Robotics","Cogito Tech","Fikaxo","Lyno Dynamics","Skyhigh Tech","Spatial Hover","SZ Knowact","WaveGo Tech","Xtra Technology","XAG"]},
+{"type":"stat","dur":2.8,"value":60,"suffix":" days","text":"after publication in the Federal Register, imports and marketing must stop.","actors":[{"kind":"delivery","label":"IMPORT","from":[760,1080,1.1],"to":[600,1130,1.35],"flip":true}]},
+{"type":"text","dur":2.7,"lines":["Already own one?","*You can keep flying.*"],"sub":"Owners can still use and maintain drones they already bought.","actors":[{"kind":"quad","label":"YOURS","from":[320,1130,1.2],"to":[620,1080,1.5]}]},
+{"type":"question","dur":2.4,"lines":["Fair rule","or *too far?*"],"actors":[{"kind":"quad","label":"YOURS","from":[620,1080,1.5],"to":[330,1060,1.25]}]}]}

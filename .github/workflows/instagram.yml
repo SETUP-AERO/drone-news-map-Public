@@ -1,9 +1,9 @@
 name: Instagram auto-post
 
 # Runs hourly because GitHub often delays scheduled runs by hours. The script posts
-# today's instagram/queue/<KST date>/ from 19:00 KST, or yesterday's if it was missed.
+# today's instagram/queue/<KST date>/ from 22:00 KST, or yesterday's if it was missed.
 on:
-  # A daily Claude task pushes instagram/tick.txt around 19:05 KST, because GitHub's
+  # A daily Claude task pushes instagram/tick.txt around 22:06 KST, because GitHub's
   # schedule below is often hours late or skipped for this repo.
   push:
     branches: [main]
