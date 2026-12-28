@@ -1,0 +1,7 @@
+{"series":"d101","theme":"night","source":"SETUP AERO explainer","scenes":[
+{"type":"hook","dur":2.5,"lines":["How do you","stop a","*rogue drone?*"],"sub":"Counter-drone tech in 15 seconds","actors":[{"kind":"quad","from":[800,1020,0.8],"to":[540,1120,1.7],"flip":true}]},
+{"type":"step","dur":2.7,"no":"1","title":"Detect","text":"Radar, radio scanners, cameras and microphones watch the sky.","fx":"radar"},
+{"type":"step","dur":2.9,"no":"2","title":"Identify","text":"Friendly drone, hobbyist or threat? Remote ID helps tell.","fx":"scan","tags":["FRIEND?","HOBBYIST?","THREAT?"],"actors":[{"kind":"quad","from":[500,1090,1.2],"to":[540,1090,1.25]}]},
+{"type":"step","dur":2.7,"no":"3","title":"Defeat","text":"Jam it, take over its control link, net it or shoot it down.","fx":"jam","actors":[{"kind":"quad","from":[540,1060,1.25],"to":[540,1100,1.25]}]},
+{"type":"text","dur":2.6,"lines":["The catch:","*mostly off-limits*"],"sub":"In most countries, many of these tools are for the military or government only.","actors":[{"kind":"police","from":[300,1130,1.2],"to":[540,1110,1.45]}]},
+{"type":"question","dur":2.3,"lines":["Jam it, net it","or *take it over?*"],"actors":[{"kind":"quad","from":[540,1110,1.45],"to":[800,1020,0.8],"flip":true}]}]}

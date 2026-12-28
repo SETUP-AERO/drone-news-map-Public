@@ -4,7 +4,9 @@
 Queue layout (one folder per post, named by Korea date):
     instagram/queue/YYYY-MM-DD/
         1.jpg [2.jpg ...]   JPEG images, 4:5 (1080x1350) or 1:1. 2-10 images = carousel.
-        caption.txt         post caption (UTF-8)
+        reel.mp4            optional: published as a Reel instead of the images, which stay
+                            as the fallback if Instagram rejects the video (scripts/ig_reel.js)
+        caption.txt         post caption (UTF-8), at most 5 hashtags
 
 Environment:
     IG_ACCESS_TOKEN   access token (GitHub secret). Either a Meta business system-user
@@ -13,9 +15,11 @@ Environment:
     IG_USER_ID        Instagram business account id (e.g. 17841427704312989)
     IG_LIVE           "true" to really publish; anything else = dry run
     POST_DATE         optional YYYY-MM-DD override (default: yesterday if missed,
-                      else today once it is 19:00 KST)
+                      else today once it is 22:00 KST)
     IMAGE_BASE_URL    public base URL where the repo files are served
                       (default: raw.githubusercontent.com/<repo>/<sha>/)
+    VIDEO_BASE_URL    second base URL to try for reel.mp4 if IMAGE_BASE_URL fails
+                      (default: the GitHub Pages site)
     GITHUB_REPOSITORY, GITHUB_SHA  set by GitHub Actions
 
 Writes instagram/posted.json (date -> media id) after a live publish.
@@ -25,6 +29,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -64,7 +69,12 @@ def use_ig_login(token):
     return token.startswith("IG") or not os.environ.get("IG_USER_ID")
 
 
-def call(method, path, token, **params):
+class ApiError(Exception):
+    pass
+
+
+def call(method, path, token, soft=False, **params):
+    """soft=True raises ApiError instead of ending the run."""
     params["access_token"] = token
     api = API if use_ig_login(token) else FB_API
     data = urllib.parse.urlencode(params).encode()
@@ -78,9 +88,12 @@ def call(method, path, token, **params):
             return json.load(r)
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        fail(f"Instagram API error {e.code} on {path.split('?')[0]}: {body}")
+        msg = f"Instagram API error {e.code} on {path.split('?')[0]}: {body}"
     except urllib.error.URLError as e:
-        fail(f"Network error on {path.split('?')[0]}: {e.reason}")
+        msg = f"Network error on {path.split('?')[0]}: {e.reason}"
+    if soft:
+        raise ApiError(msg)
+    fail(msg)
 
 
 def wait_ready(container_id, token):
@@ -95,12 +108,50 @@ def wait_ready(container_id, token):
     fail(f"Container {container_id} not ready after 150s")
 
 
-POST_HOUR_KST = 19  # posts go out from 19:00 KST
+def reel_container(ig_id, token, urls, caption):
+    """Create a Reel container that is ready to publish, or return None if every URL fails."""
+    for url in urls:
+        try:
+            c = call("POST", f"{ig_id}/media", token, soft=True, media_type="REELS", video_url=url,
+                     caption=caption, share_to_feed="true", thumb_offset="0")
+            for _ in range(60):
+                st = call("GET", c["id"], token, soft=True, fields="status_code,status")
+                if st.get("status_code") == "FINISHED":
+                    print(f"Reel ready from {url}")
+                    return c["id"]
+                if st.get("status_code") in ("ERROR", "EXPIRED"):
+                    raise ApiError(f"Reel container failed: {st}")
+                time.sleep(5)
+            raise ApiError("Reel container not ready after 300s")
+        except ApiError as e:
+            print(f"::warning title=Reel not accepted::{url}: {str(e)[:900]}", flush=True)
+    return None
+
+
+MAX_HASHTAGS = 5  # Instagram's limit per post
+
+
+def limit_hashtags(caption):
+    """Drop hashtags after the fifth."""
+    seen = 0
+
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= MAX_HASHTAGS else ""
+    out = re.sub(r"(?<!\S)#\w+", keep, caption)
+    if seen > MAX_HASHTAGS:
+        print(f"::warning::{seen} hashtags in the caption, kept the first {MAX_HASHTAGS}")
+        out = re.sub(r"[ \t]+(?=\n|$)|(?<=\S)[ \t]{2,}", lambda m: "" if m.end() == len(out) or out[m.end()] == "\n" else " ", out)
+    return out.strip()
+
+
+POST_HOUR_KST = 22  # posts go out from 22:00 KST (morning in New York)
 
 
 def pick_date(posted):
     """GitHub's scheduled runs can be hours late, so the workflow runs hourly.
-    Post yesterday's item if it was missed, else today's once it is 19:00 KST."""
+    Post yesterday's item if it was missed, else today's once it is 22:00 KST."""
     now = dt.datetime.now(KST)
     today = now.date()
     candidates = [today - dt.timedelta(days=1)]
@@ -129,7 +180,8 @@ def main():
 
     os.environ["_IG_DATE"] = date
     images = sorted(p for p in folder.iterdir() if p.suffix.lower() in (".jpg", ".jpeg"))
-    caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
+    caption = limit_hashtags((folder / "caption.txt").read_text(encoding="utf-8").strip())
+    reel = folder / "reel.mp4"
     if not images:
         fail(f"{folder} has no .jpg images (Instagram accepts JPEG only)")
     if len(images) > 10:
@@ -143,7 +195,14 @@ def main():
     urls = [base + str(p.relative_to(ROOT)).replace(os.sep, "/") for p in images]
 
     live = os.environ.get("IG_LIVE", "").lower() == "true"
-    print(f"Post for {date}: {len(images)} image(s), {len(caption)} chars, live={live}")
+    reel_urls = []
+    if reel.exists():
+        owner, name = repo.split("/")
+        pages = os.environ.get("VIDEO_BASE_URL") or f"https://{owner.lower()}.github.io/{name}/"
+        reel_urls = [b + reel.relative_to(ROOT).as_posix() for b in (base, pages)]
+    print(f"Post for {date}: {'reel, fallback ' if reel_urls else ''}{len(images)} image(s), {len(caption)} chars, live={live}")
+    for u in reel_urls:
+        print("  reel:", u)
     for u in urls:
         print("  image:", u)
     print("----- caption -----\n" + caption + "\n-------------------")
@@ -165,6 +224,9 @@ def main():
 
     if not live:
         print("Dry run: token works, nothing published.")
+        if reel_urls:  # an unpublished container expires by itself after 24 hours
+            ok = reel_container(ig_id, token, reel_urls, caption)
+            print("Dry run: Instagram accepted the reel." if ok else "Dry run: Instagram rejected the reel.")
         if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
             status(date, "dry_run", "Scheduled run was not live (IG_LIVE is false)")
         return
@@ -181,7 +243,13 @@ def main():
             status(date, "already_posted", m.get("permalink", ""))
             return
 
-    if len(urls) == 1:
+    creation_id = reel_container(ig_id, token, reel_urls, caption) if reel_urls else None
+    kind = "reel" if creation_id else "image"
+    if reel_urls and not creation_id:
+        print("::warning title=Reel fallback::Publishing the image card instead of the reel")
+    if creation_id:
+        pass
+    elif len(urls) == 1:
         c = call("POST", f"{ig_id}/media", token, image_url=urls[0], caption=caption)
         creation_id = c["id"]
     else:
@@ -200,7 +268,7 @@ def main():
     print(f"Published: {media_id} {link}")
 
     posted[date] = {"id": media_id, "permalink": link}
-    status(date, "published", link)
+    status(date, "published", f"{link} ({kind}{', reel was rejected' if reel_urls and kind == 'image' else ''})")
     POSTED.write_text(json.dumps(posted, indent=2, ensure_ascii=False) + "\n")
 
 
