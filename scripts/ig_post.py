@@ -170,10 +170,11 @@ def main():
         return
 
     # Guard against double posts (e.g. a run that published but failed to record it).
-    first = caption.splitlines()[0].strip()
+    # Compare the whole caption: weekly series such as the brief reuse the same first line.
+    normalized = " ".join(caption.split())
     recent = call("GET", f"{ig_id}/media", token, fields="caption,permalink", limit="10").get("data", [])
     for m in recent:
-        if (m.get("caption") or "").splitlines()[:1] == [first]:
+        if " ".join((m.get("caption") or "").split()) == normalized:
             print(f"Already on Instagram: {m.get('permalink')}. Recording only.")
             posted[date] = {"id": m["id"], "permalink": m.get("permalink", "")}
             POSTED.write_text(json.dumps(posted, indent=2, ensure_ascii=False) + "\n")
