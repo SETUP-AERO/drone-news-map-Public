@@ -1,0 +1,16 @@
+DRONE 101 EP.06 | How do drone light shows work? ✨
+
+Abu Dhabi's Sheikh Zayed Festival planned 7,000 drones for its New Year's Eve countdown. Here's how thousands of drones draw one picture:
+
+🎨 Design: animators build the show in 3D software, then turn each image into a flight path for every single drone.
+📡 Position: each drone uses GPS with RTK correction to hold its spot to within a few centimeters.
+💻 Fly: nobody steers them one by one. A ground computer starts the program and monitors every drone.
+💡 Light: bright LEDs change color on cue, so thousands of dots form one image in the sky.
+
+Drone show or fireworks? Tell us in the comments.
+
+Abu Dhabi figure: DroneXL (Dec 30, 2026)
+
+🌍 Explore the full map via the link in bio
+
+#drone #droneshow #dronelightshow #drone101 #newyear

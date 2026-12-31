@@ -1,0 +1,6 @@
+{"series":"pick","theme":"night","source":"Source: Hankook Ilbo, Dec 25, 2026","scenes":[
+{"type":"hook","dur":2.7,"lines":["*68.7%* of Korea's","public drones","are foreign-made"],"sub":"2025 drone industry survey","actors":[{"kind":"quad","labels":["IMPORTED","IMPORTED","IMPORTED"],"from":[330,1060,1.2],"to":[540,1090,1.55]}]},
+{"type":"text","dur":2.8,"lines":["Now Seoul wants","*Korean core parts*"],"sub":"Certified drones with domestic parts will get the edge in government buying.","fx":"barrier"},
+{"type":"stat","dur":2.6,"value":30,"from":0,"prefix":"~","suffix":"%","text":"of key parts such as motors are made in Korea today","actors":[{"kind":"quad","label":"KOREA","from":[760,1080,1.1],"to":[600,1110,1.35],"flip":true}]},
+{"type":"text","dur":2.8,"lines":["The catch:","*~600 small makers*"],"sub":"Most assemble Chinese parts. Drones already bought can keep flying.","actors":[{"kind":"quad","label":"SME","from":[300,1130,1.1],"to":[560,1090,1.4]}]},
+{"type":"question","dur":2.3,"lines":["Security first","or *cost first?*"],"actors":[{"kind":"quad","label":"?","from":[560,1090,1.4],"to":[800,1030,0.9],"flip":true}]}]}

@@ -1,0 +1,7 @@
+{"series":"safe","corner":"No.06","title":["Update before","*you fly*"],"subtitle":"DJI's update guarantee date passed Dec 31 for 10 popular drones","source":"Source: DroneXL (Dec 29, 2026)",
+"blocks":[{"type":"checks","items":[
+{"icon":"⬆️","title":"Install current firmware","text":"Updates fix bugs and keep safety features working as intended."},
+{"icon":"🗺️","title":"Refresh no-fly data","text":"Let the app update its maps and zones before you head out."},
+{"icon":"📝","title":"Read the release notes","text":"Check what changed, especially for flight and return-to-home."},
+{"icon":"🔋","title":"Update batteries and remote","text":"Controllers and batteries often have their own firmware."},
+{"icon":"🏠","title":"Update at home","text":"Never start a big update in the field on a weak connection."}]}]}

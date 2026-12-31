@@ -1,0 +1,6 @@
+{"series":"d101","theme":"day","source":"SETUP AERO explainer · Abu Dhabi: DroneXL","scenes":[
+{"type":"hook","dur":2.6,"lines":["*7,000 drones*","for one","New Year's show"],"sub":"Abu Dhabi's plan for Dec 31","actors":[{"kind":"quad","labels":["#1","#2","#7000"],"from":[800,1020,0.8],"to":[540,1110,1.6],"flip":true}]},
+{"type":"step","dur":2.6,"no":"1","title":"Design","text":"Animators build the show in 3D, then turn it into a flight path for every drone."},
+{"type":"step","dur":2.6,"no":"2","title":"Position","text":"GPS with RTK correction holds each drone within a few centimeters.","fx":"radar","actors":[{"kind":"quad","from":[500,1090,1.2],"to":[540,1090,1.25]}]},
+{"type":"step","dur":2.6,"no":"3","title":"Fly & light","text":"One ground computer runs the program. LEDs change color on cue.","fx":"scan","tags":["#1 OK","#2 OK","#3 OK"],"actors":[{"kind":"quad","from":[540,1090,1.25],"to":[540,1060,1.3]}]},
+{"type":"question","dur":2.3,"lines":["Drone show or","*fireworks?*"],"actors":[{"kind":"quad","from":[540,1060,1.3],"to":[800,1020,0.8],"flip":true}]}]}

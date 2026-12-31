@@ -1,0 +1,3 @@
+{"series":"numbers","corner":"No.06","title":["More drones than","*two airlines*"],"subtitle":"Registered drones (Zipline, Amazon) vs airline planes (American, United)","source":"Sources: DroneXL (Dec 28, 2026), FAA registry, SEC filings",
+"blocks":[{"type":"bars","items":[{"label":"Zipline","value":4159,"display":"4,159"},{"label":"American","value":1624,"display":"1,624"},{"label":"United","value":1575,"display":"1,575"},{"label":"Amazon","value":881,"display":"881"}],
+"stats":[{"label":"AMERICAN + UNITED","value":"3,199"},{"label":"ZIPLINE, REGISTERED IN 2026","value":"3,007"}]}]}

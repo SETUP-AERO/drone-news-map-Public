@@ -1,0 +1,6 @@
+{"series":"numbers","theme":"dusk","source":"Source: DroneXL, FAA registry, SEC filings","scenes":[
+{"type":"hook","dur":2.6,"lines":["One drone company","now has *more aircraft*","than two airlines"],"sub":"On the FAA registry, Dec 2026","actors":[{"kind":"delivery","from":[760,990,0.9],"to":[540,1040,1.45],"flip":true}]},
+{"type":"bars","dur":3.8,"lines":["Registered aircraft"],"items":[{"label":"Zipline drones","value":4159,"display":"4,159"},{"label":"American Airlines planes","value":1624,"display":"1,624"},{"label":"United Airlines planes","value":1575,"display":"1,575"},{"label":"Amazon MK30 drones","value":881,"display":"881"}]},
+{"type":"stat","dur":2.6,"value":3007,"from":0,"text":"Zipline drones registered in 2026 alone, as of late November","actors":[{"kind":"delivery","from":[300,1000,0.9],"to":[420,1090,1.1]},{"kind":"delivery","from":[900,1200,0.6],"to":[800,1240,0.75],"flip":true}]},
+{"type":"text","dur":2.7,"lines":["Registered isn't","*flying*"],"sub":"Zipline hasn't said how many are in service.","actors":[{"kind":"delivery","from":[540,1230,1],"to":[540,1100,1.35]}]},
+{"type":"question","dur":2.3,"lines":["Would you get","*a drone delivery?*"],"actors":[{"kind":"delivery","from":[540,1100,1.35],"to":[760,990,0.9],"flip":true}]}]}

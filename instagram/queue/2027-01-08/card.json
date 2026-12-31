@@ -1,0 +1,6 @@
+{"series":"d101","corner":"EP.06","title":["How do","*drone light shows* work?"],"subtitle":"Abu Dhabi planned 7,000 drones for New Year's Eve","source":"SETUP AERO explainer · Abu Dhabi: DroneXL (Dec 30, 2026)",
+"blocks":[{"type":"cards","items":[
+{"label":"01 · DESIGN","wide":true,"text":"Animators build the show in 3D software, then turn every picture into a flight path for each drone."},
+{"label":"02 · POSITION","wide":true,"text":"Each drone uses GPS with RTK correction to hold its spot to within a few centimeters."},
+{"label":"03 · FLY","wide":true,"text":"Nobody steers them one by one. A ground computer starts the program and watches every drone."},
+{"label":"04 · LIGHT","wide":true,"text":"Each drone carries bright LEDs that change color on cue, so thousands of dots draw one image."}]}]}
